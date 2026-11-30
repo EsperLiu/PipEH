@@ -1,0 +1,195 @@
+# A broader straight-pipe scenario library for controlled 2D vibration studies.
+#
+# It deliberately remains inside the reduced-order model's scope: straight,
+# circular, hydraulically smooth pipe segments with fully developed, turbulent,
+# single-phase water.  Each length, ideal end condition, damping ratio, and
+# midspan sensor is a declared *scenario input*, not a reconstruction of a
+# specific installation.  The standard tube/pipe dimensions below are source
+# values.  The support spans below use published spacing guidance where
+# available, then map the physical supports to a deliberately idealised
+# pinned or clamped beam boundary.  A code/catalogue support span is not a
+# measured dynamic boundary condition.
+
+description: >
+  Nine representative straight water-pipe spans: the original small,
+  medium, and large steel spools plus Type L copper, hygienic 316L sanitary
+  tube, NPS 2 Schedule 10S 316L, and NPS 3, 6, and 8 Schedule 40 carbon
+  steel.
+  The new flow ranges were screened against the Lysak model applicability
+  guards before simulation. They are not claimed to cover fittings, buried
+  mains, polymer pipe, pump pulsation, or a particular plant installation.
+
+# Derive a reproducible but distinct turbulent realisation for every
+# scenario/flow combination. This represents independent synthetic records,
+# rather than deliberately paired random forcing across flow rates.
+seed_strategy: independent_case
+
+defaults:
+  water:
+    density_kg_m3: 998.2
+    kinematic_viscosity_m2_s: 1.003e-6
+    temperature_c: 20.0
+    pressure_pa: 101325.0
+    source: IAPWS 20 C reference state
+    label: fresh water
+
+  mechanics:
+    damping_ratio: 0.015
+    sensor_fraction_of_length: 0.5
+
+  numerics:
+    duration_s: 12.0
+    settling_s: 3.0
+    integration_dt_s: 0.002
+    output_sample_rate_hz: 100
+    n_beam_elements: 28
+    max_modal_frequency_hz: 160.0
+    seed: 2026
+    axial_points_per_shortest_convective_wavelength: 12
+
+scenarios:
+  # Existing reference cases retained so the expanded library is comparable
+  # with the earlier three-pipe set.
+  - name: S1_small_bore_ss316l_spool
+    pipe:
+      # NPS 1 Schedule 40S: ID 26.64 mm, wall 3.38 mm.
+      length_m: 2.8
+      inner_diameter_m: 0.02664
+      wall_thickness_m: 0.00338
+      material_density_kg_m3: 8000.0
+      youngs_modulus_pa: 193e9
+      material_label: Representative 316L stainless steel; NPS 1 Schedule 40S geometry
+    mechanics:
+      support: clamped-clamped
+    flow_rates_lph: [1000.0, 2000.0, 3000.0, 5000.0]
+    seeds: [2026]
+
+  - name: M1_medium_cs_pump_discharge_spool
+    pipe:
+      # NPS 2 Schedule 40: ID 52.48 mm, wall 3.91 mm.
+      length_m: 4.0
+      inner_diameter_m: 0.05248
+      wall_thickness_m: 0.00391
+      material_density_kg_m3: 7850.0
+      youngs_modulus_pa: 200e9
+      material_label: Representative carbon steel; NPS 2 Schedule 40 geometry
+    mechanics:
+      support: clamped-clamped
+    flow_rates_lph: [2000.0, 4000.0, 8000.0, 12000.0]
+    seeds: [2026]
+
+  - name: L1_large_cs_water_transfer_spool
+    pipe:
+      # NPS 4 Schedule 40: ID 102.26 mm, wall 6.02 mm.
+      length_m: 6.0
+      inner_diameter_m: 0.10226
+      wall_thickness_m: 0.00602
+      material_density_kg_m3: 7850.0
+      youngs_modulus_pa: 200e9
+      material_label: Representative carbon steel; NPS 4 Schedule 40 geometry
+    mechanics:
+      support: clamped-clamped
+    flow_rates_lph: [5000.0, 10000.0, 15000.0, 20000.0]
+    seeds: [2026]
+
+  - name: C1_copper_type_l_1in_branch_span
+    pipe:
+      # ASTM B88 Type L nominal 1 in: OD 28.575 mm, wall 1.27 mm,
+      # ID 26.035 mm. Cu-DHP/C12200 values: rho 8900 kg/m3, E 117 GPa.
+      # 1.83 m (6 ft): deliberately conservative analytical building-services
+      # span; it is not a universal installation requirement.
+      length_m: 1.83
+      inner_diameter_m: 0.026035
+      wall_thickness_m: 0.00127
+      material_density_kg_m3: 8900.0
+      youngs_modulus_pa: 117e9
+      material_label: Cu-DHP (C12200) Type L copper tube; ASTM B88 geometry
+    mechanics:
+      # Idealisation of a two-bracket, expansion-permitting branch span.
+      support: pinned-pinned
+    flow_rates_lph: [1000.0, 2000.0, 3000.0, 5000.0]
+    seeds: [2026]
+
+  - name: H1_ss316l_a270_1p5in_sanitary_span
+    pipe:
+      # ASTM A270 nominal 1.5 in OD x 16 gauge sanitary tube:
+      # OD 38.10 mm, wall 1.65 mm, ID 34.80 mm.
+      # 2.44 m (8 ft): Dixon's published maximum spacing for 1--1.5 in tube.
+      length_m: 2.44
+      inner_diameter_m: 0.03480
+      wall_thickness_m: 0.00165
+      material_density_kg_m3: 8000.0
+      youngs_modulus_pa: 193e9
+      material_label: Representative 316L sanitary tube; ASTM A270 1.5 in OD x 16 gauge
+    mechanics:
+      # Hygienic lines are commonly allowed to float; idealise their hanger
+      # points as simple supports rather than as rigid equipment anchors.
+      support: pinned-pinned
+    flow_rates_lph: [1500.0, 3000.0, 5000.0, 7000.0]
+    seeds: [2026]
+
+  - name: SS2_ss316l_nps2_sch10s_process_spool
+    pipe:
+      # ASME B36.19M NPS 2 Schedule 10S: OD 60.33 mm, wall 2.77 mm,
+      # ID 54.79 mm.
+      length_m: 4.0
+      inner_diameter_m: 0.05479
+      wall_thickness_m: 0.00277
+      material_density_kg_m3: 8000.0
+      youngs_modulus_pa: 193e9
+      material_label: Representative 316L stainless steel; ASME B36.19M NPS 2 Schedule 10S
+    mechanics:
+      support: clamped-clamped
+    flow_rates_lph: [3000.0, 6000.0, 10000.0, 14000.0]
+    seeds: [2026]
+
+  - name: P1_cs_nps3_sch40_process_span
+    pipe:
+      # ASME B36.10M NPS 3 Schedule 40: OD 88.90 mm, wall 5.49 mm,
+      # ID 77.92 mm.
+      # 3.7 m (12 ft): ASME B31.1 Table 121.5-1 water-service guidance.
+      length_m: 3.7
+      inner_diameter_m: 0.07792
+      wall_thickness_m: 0.00549
+      material_density_kg_m3: 7850.0
+      youngs_modulus_pa: 200e9
+      material_label: Representative carbon steel; ASME B36.10M NPS 3 Schedule 40
+    mechanics:
+      # Idealisation of a two-support process-pipe span.
+      support: pinned-pinned
+    flow_rates_lph: [5000.0, 10000.0, 15000.0, 20000.0]
+    seeds: [2026]
+
+  - name: W1_cs_nps6_sch40_transfer_span
+    pipe:
+      # ASME B36.10M NPS 6 Schedule 40: OD 168.28 mm, wall 7.11 mm,
+      # ID 154.06 mm.
+      # 5.2 m (17 ft): ASME B31.1 Table 121.5-1 water-service guidance.
+      length_m: 5.2
+      inner_diameter_m: 0.15406
+      wall_thickness_m: 0.00711
+      material_density_kg_m3: 7850.0
+      youngs_modulus_pa: 200e9
+      material_label: Representative carbon steel; ASME B36.10M NPS 6 Schedule 40
+    mechanics:
+      # Idealisation of a two-saddle/guide-supported straight transfer span.
+      support: pinned-pinned
+    flow_rates_lph: [15000.0, 30000.0, 45000.0, 60000.0]
+    seeds: [2026]
+
+  - name: W2_cs_nps8_sch40_transfer_span
+    pipe:
+      # ASME B36.10M NPS 8 Schedule 40: OD 219.08 mm, wall 8.18 mm,
+      # ID 202.72 mm.
+      # 5.8 m (19 ft): ASME B31.1 Table 121.5-1 water-service guidance.
+      length_m: 5.8
+      inner_diameter_m: 0.20272
+      wall_thickness_m: 0.00818
+      material_density_kg_m3: 7850.0
+      youngs_modulus_pa: 200e9
+      material_label: Representative carbon steel; ASME B36.10M NPS 8 Schedule 40
+    mechanics:
+      # Idealisation of a two-saddle/guide-supported straight transfer span.
+      support: pinned-pinned
+    flow_rates_lph: [30000.0, 60000.0, 90000.0, 120000.0]
+    seeds: [2026]

@@ -1,0 +1,26 @@
+{
+  "case_count": 36,
+  "description": "Legacy 1 g, 20 Hz, Q=10 mass-spring-damper mechanical-upper-bound calculation applied to all 36 independently seeded two-axis traces in the expanded straight-pipe library. The harvester senses ay only and has a declared 10 mm travel envelope. Travel is checked and flagged, never rescaled or clipped.\n",
+  "harvester": {
+    "conversion_efficiency": 1.0,
+    "derived": {
+      "natural_angular_frequency_rad_s": 125.66370614359172,
+      "spring_stiffness_n_m": 15.791367041742973,
+      "total_damping_n_s_m": 0.012566370614359173
+    },
+    "label": "Legacy illustrative 1 g / 20 Hz / Q10 mechanical upper-bound harvester",
+    "proof_mass_kg": 0.001,
+    "quality_factor": 10.0,
+    "resonant_frequency_hz": 20.0,
+    "source": "flow_to_power.ipynb legacy parameter set; transferred without travel rescaling to waterpipe_vibration's explicit travel-flagging workflow\n",
+    "travel_limit_m": 0.01
+  },
+  "input_signal_directory": "/Users/taoliu/Desktop/waterpipe_vibration_model/outputs/expanded_representative_water_pipes_2d/signals",
+  "model": "mechanical_upper_bound",
+  "output_schema": {
+    "power_signals": "One time-history CSV per source acceleration signal, with pipe base acceleration, harvester relative motion, and power columns.",
+    "power_summary": "One row per source acceleration trace."
+  },
+  "power_metric": "mechanical upper-bound power",
+  "transverse_axis_angle_deg": 0.0
+}

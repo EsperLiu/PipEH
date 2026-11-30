@@ -1,0 +1,22 @@
+# This plan reproduces the *illustrative mechanical upper bound* used in the
+# earlier flow_to_power.ipynb. It is deliberately not a load-delivered
+# electrical-power claim. Use the electromagnetic model with measured or
+# electromagnetically modelled device inputs for that purpose.
+
+description: >
+  Legacy 1 g, 20 Hz, Q=10 mass-spring-damper upper-bound calculation driven
+  by the independently seeded 2D pipe-acceleration traces. The harvester is
+  assumed to be sensitive to ay only, with a 10 mm travel envelope.
+
+input_signal_directory: ../outputs/three_representative_water_pipes_2d_independent_seeds/signals
+model: mechanical_upper_bound
+transverse_axis_angle_deg: 0.0  # 0 degrees = ay; 90 degrees = az
+
+harvester:
+  proof_mass_kg: 0.001
+  resonant_frequency_hz: 20.0
+  quality_factor: 10.0
+  conversion_efficiency: 1.0
+  travel_limit_m: 0.01
+  label: Legacy illustrative 1 g / 20 Hz / Q10 upper-bound harvester
+  source: flow_to_power.ipynb cells 1 and 7-10; illustrative assumptions

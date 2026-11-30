@@ -1,0 +1,31 @@
+# Python environments, build products and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Notebook checkpoints and operating-system files
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Local credentials and editor settings
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+
+# New simulation runs stay local. The two bundled example runs are retained
+# so that the supplied notebook can use its declared input/output paths.
+/datasets/
+/generated_plans/
+/outputs/*
+!/outputs/expanded_representative_water_pipes_2d/
+!/outputs/energy_harvesting_expanded_selection/

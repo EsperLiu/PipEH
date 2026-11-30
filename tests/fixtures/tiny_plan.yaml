@@ -1,0 +1,30 @@
+description: Tiny, fast plan used only by automated tests.
+defaults:
+  water:
+    density_kg_m3: 998.2
+    kinematic_viscosity_m2_s: 1.003e-6
+    temperature_c: 20.0
+    pressure_pa: 101325.0
+    source: test
+  pipe:
+    length_m: 2.8
+    inner_diameter_m: 0.025
+    wall_thickness_m: 0.002
+    material_density_kg_m3: 8000.0
+    youngs_modulus_pa: 193000000000.0
+  mechanics:
+    support: clamped-clamped
+    damping_ratio: 0.015
+    sensor_x_m: 1.4
+  numerics:
+    duration_s: 0.5
+    settling_s: 0.1
+    integration_dt_s: 0.002
+    output_sample_rate_hz: 100
+    n_beam_elements: 10
+    max_modal_frequency_hz: 160
+    seed: 17
+scenarios:
+  - name: test_bench
+    flow_rates_lph: [1000, 100]
+    seeds: [17]

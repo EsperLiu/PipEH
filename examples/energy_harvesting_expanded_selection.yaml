@@ -1,0 +1,27 @@
+# Apply the original flow_to_power.ipynb mass--spring--damper workflow to the
+# nine-scenario expanded pipe library. This is deliberately a *mechanical
+# upper bound*, not delivered electrical power: it treats all viscous damping
+# as harvestable and does not contain a coil, electrical load, rectifier, or
+# power-management model.
+
+description: >
+  Legacy 1 g, 20 Hz, Q=10 mass-spring-damper mechanical-upper-bound
+  calculation applied to all 36 independently seeded two-axis traces in the
+  expanded straight-pipe library. The harvester senses ay only and has a
+  declared 10 mm travel envelope. Travel is checked and flagged, never
+  rescaled or clipped.
+
+input_signal_directory: ../outputs/expanded_representative_water_pipes_2d/signals
+model: mechanical_upper_bound
+transverse_axis_angle_deg: 0.0  # 0 degrees = ay; +90 degrees = az
+
+harvester:
+  proof_mass_kg: 0.001
+  resonant_frequency_hz: 20.0
+  quality_factor: 10.0
+  conversion_efficiency: 1.0
+  travel_limit_m: 0.01
+  label: Legacy illustrative 1 g / 20 Hz / Q10 mechanical upper-bound harvester
+  source: >
+    flow_to_power.ipynb legacy parameter set; transferred without travel
+    rescaling to waterpipe_vibration's explicit travel-flagging workflow

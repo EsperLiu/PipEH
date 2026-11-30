@@ -1,0 +1,10 @@
+configuration_id,configuration,flow_rate_lph_at_max_mean_power,max_mean_upper_bound_power_nw,energy_j_at_max_mean_power,peak_relative_displacement_um,travel_utilisation_pct,travel_limit_exceeded
+S1_small_bore_ss316l_spool,S1 — NPS 1 Sch. 40S 316L; 2.8 m clamped–clamped,5000,11.40316425887436,1.367239394639036e-07,20.901676359280554,0.20901676359280555,False
+M1_medium_cs_pump_discharge_spool,M1 — NPS 2 Sch. 40 carbon steel; 4.0 m clamped–clamped,12000,4.907042339395866,5.8835437649356435e-08,20.073846470918,0.20073846470918,False
+L1_large_cs_water_transfer_spool,L1 — NPS 4 Sch. 40 carbon steel; 6.0 m clamped–clamped,20000,0.0013742913927277099,1.6477753798805238e-11,0.3491473487277139,0.003491473487277139,False
+C1_copper_type_l_1in_branch_span,C1 — 1 in Type L copper; 1.83 m pinned–pinned,5000,3.924592308760068,4.705586178203323e-08,19.278297134129748,0.1927829713412975,False
+H1_ss316l_a270_1p5in_sanitary_span,H1 — 1.5 in A270 316L sanitary tube; 2.44 m pinned–pinned,7000,2.827929426443838,3.390687382306162e-08,17.30216253411608,0.17302162534116078,False
+SS2_ss316l_nps2_sch10s_process_spool,SS2 — NPS 2 Sch. 10S 316L; 4.0 m clamped–clamped,14000,7.860398902898413,9.424618284575199e-08,19.752063790654365,0.19752063790654362,False
+P1_cs_nps3_sch40_process_span,P1 — NPS 3 Sch. 40 carbon steel; 3.7 m pinned–pinned,20000,0.08456345597016479,1.013915837082276e-09,2.263298824779288,0.022632988247792876,False
+W1_cs_nps6_sch40_transfer_span,W1 — NPS 6 Sch. 40 carbon steel; 5.2 m pinned–pinned,60000,0.0011619613500797948,1.393191658745674e-11,0.31493627389285334,0.003149362738928533,False
+W2_cs_nps8_sch40_transfer_span,W2 — NPS 8 Sch. 40 carbon steel; 5.8 m pinned–pinned,120000,0.0013234335050229687,1.5867967725225395e-11,0.3444609210697815,0.0034446092106978146,False

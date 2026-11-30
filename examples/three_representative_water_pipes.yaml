@@ -1,0 +1,74 @@
+# Three generic, water-filled pipe spools selected for a controlled comparison.
+# They are representative engineering scenarios, not claims about a particular
+# installation. All cases use the same ideal end conditions and damping so that
+# geometry and material are the deliberately varied mechanical inputs.
+
+description: >
+  Three representative straight water-pipe spools: a small stainless-steel
+  spool, a medium carbon-steel pump-discharge spool, and a larger carbon-steel
+  water-transfer spool. The simulation includes turbulent wall-pressure forcing
+  only; it does not include pump pulsation, water hammer, fittings, or a tee.
+
+# Derive a distinct reproducible turbulent-realisation seed for every case.
+seed_strategy: independent_case
+
+defaults:
+  water:
+    density_kg_m3: 998.2
+    kinematic_viscosity_m2_s: 1.003e-6
+    temperature_c: 20.0
+    pressure_pa: 101325.0
+    source: IAPWS 20 C reference state
+    label: fresh water
+
+  mechanics:
+    support: clamped-clamped
+    damping_ratio: 0.015
+    sensor_fraction_of_length: 0.5
+
+  numerics:
+    duration_s: 12.0
+    settling_s: 3.0
+    integration_dt_s: 0.002
+    output_sample_rate_hz: 100
+    n_beam_elements: 28
+    max_modal_frequency_hz: 160.0
+    seed: 2026
+    axial_points_per_shortest_convective_wavelength: 12
+
+scenarios:
+  - name: S1_small_bore_ss316l_spool
+    pipe:
+      # NPS 1 Schedule 40S nominal geometry.
+      length_m: 2.8
+      inner_diameter_m: 0.02664
+      wall_thickness_m: 0.00338
+      material_density_kg_m3: 8000.0
+      youngs_modulus_pa: 193e9
+      material_label: Representative 316L stainless steel; NPS 1 Schedule 40S geometry
+    flow_rates_lph: [1000.0, 2000.0, 3000.0, 5000.0]
+    seeds: [2026]
+
+  - name: M1_medium_cs_pump_discharge_spool
+    pipe:
+      # NPS 2 Schedule 40 nominal geometry.
+      length_m: 4.0
+      inner_diameter_m: 0.05248
+      wall_thickness_m: 0.00391
+      material_density_kg_m3: 7850.0
+      youngs_modulus_pa: 200e9
+      material_label: Representative carbon steel; NPS 2 Schedule 40 geometry
+    flow_rates_lph: [2000.0, 4000.0, 8000.0, 12000.0]
+    seeds: [2026]
+
+  - name: L1_large_cs_water_transfer_spool
+    pipe:
+      # NPS 4 Schedule 40 nominal geometry.
+      length_m: 6.0
+      inner_diameter_m: 0.10226
+      wall_thickness_m: 0.00602
+      material_density_kg_m3: 7850.0
+      youngs_modulus_pa: 200e9
+      material_label: Representative carbon steel; NPS 4 Schedule 40 geometry
+    flow_rates_lph: [5000.0, 10000.0, 15000.0, 20000.0]
+    seeds: [2026]
