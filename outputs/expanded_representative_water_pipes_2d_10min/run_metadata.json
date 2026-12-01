@@ -1,0 +1,433 @@
+{
+  "description": "Ten-minute stationary records for every configuration and flow condition. Nine representative straight water-pipe spans: the original small, medium, and large steel spools plus Type L copper, hygienic 316L sanitary tube, NPS 2 Schedule 10S 316L, and NPS 3, 6, and 8 Schedule 40 carbon steel. The new flow ranges were screened against the Lysak model applicability guards before simulation. They are not claimed to cover fittings, buried mains, polymer pipe, pump pulsation, or a particular plant installation.\n",
+  "model": {
+    "identifier": "Lysak2006_point_PSD + Corcos_convective_CSD",
+    "numerical_quadrature": {
+      "profile_grid_points": 1025,
+      "spectral_quadrature_points": 96,
+      "wall_normal_quadrature_points": 64
+    },
+    "point_pressure_psd": {
+      "equations": "Lysak (2006), Eqs. 33 and 37-58",
+      "published_constants": {
+        "C_mu": 0.09,
+        "core_mixing_kappa_0": 0.14,
+        "energy_wavenumber_factor": 1.9,
+        "van_driest_damping_kappa_w": 25.0,
+        "von_karman_kappa": 0.4
+      },
+      "reference": "P. D. Lysak (2006), Modeling the Wall Pressure Spectrum in Turbulent Pipe Flows, Journal of Fluids Engineering 128(2), 216-222, doi:10.1115/1.2170125"
+    },
+    "spatial_coherence": {
+      "alpha_circumferential": 0.77,
+      "alpha_streamwise": 0.1,
+      "convection_velocity": "bulk velocity U (stated pipe-flow approximation)",
+      "reference": "G. M. Corcos (1964), The Structure of the Turbulent Pressure Field in Boundary-Layer Flows, Journal of Fluid Mechanics 18, 353-378; standard alpha_x=0.10, alpha_s=0.77 form also documented by Grasso, Roger & Moreau (2021), doi:10.1016/j.jsv.2020.115838"
+    }
+  },
+  "package_version": "0.3.0+source-checkout",
+  "random_seed_policy": {
+    "configured_seeds_are": "base seeds",
+    "independent_case_scheme": "waterpipe_vibration_case_seed_v1",
+    "seed_strategy": "independent_case"
+  },
+  "scenarios": [
+    {
+      "base_seeds": [
+        2026
+      ],
+      "flow_rates_lph": [
+        1000.0,
+        2000.0,
+        3000.0,
+        5000.0
+      ],
+      "mechanics": {
+        "damping_ratio": 0.015,
+        "sensor_fraction_of_length": 0.5,
+        "sensor_x_m": null,
+        "support": "clamped-clamped"
+      },
+      "name": "S1_small_bore_ss316l_spool",
+      "numerics": {
+        "axial_points_per_shortest_convective_wavelength": 12,
+        "duration_s": 600.0,
+        "integration_dt_s": 0.002,
+        "max_modal_frequency_hz": 160.0,
+        "n_beam_elements": 28,
+        "output_sample_rate_hz": 100,
+        "seed": 2026,
+        "settling_s": 10.0
+      },
+      "pipe": {
+        "inner_diameter_m": 0.02664,
+        "length_m": 2.8,
+        "material_density_kg_m3": 8000.0,
+        "material_label": "Representative 316L stainless steel; NPS 1 Schedule 40S geometry",
+        "wall_thickness_m": 0.00338,
+        "youngs_modulus_pa": 193000000000.0
+      },
+      "water": {
+        "density_kg_m3": 998.2,
+        "kinematic_viscosity_m2_s": 1.003e-06,
+        "label": "fresh water",
+        "pressure_pa": 101325.0,
+        "source": "IAPWS 20 C reference state",
+        "temperature_c": 20.0
+      }
+    },
+    {
+      "base_seeds": [
+        2026
+      ],
+      "flow_rates_lph": [
+        2000.0,
+        4000.0,
+        8000.0,
+        12000.0
+      ],
+      "mechanics": {
+        "damping_ratio": 0.015,
+        "sensor_fraction_of_length": 0.5,
+        "sensor_x_m": null,
+        "support": "clamped-clamped"
+      },
+      "name": "M1_medium_cs_pump_discharge_spool",
+      "numerics": {
+        "axial_points_per_shortest_convective_wavelength": 12,
+        "duration_s": 600.0,
+        "integration_dt_s": 0.002,
+        "max_modal_frequency_hz": 160.0,
+        "n_beam_elements": 28,
+        "output_sample_rate_hz": 100,
+        "seed": 2026,
+        "settling_s": 10.0
+      },
+      "pipe": {
+        "inner_diameter_m": 0.05248,
+        "length_m": 4.0,
+        "material_density_kg_m3": 7850.0,
+        "material_label": "Representative carbon steel; NPS 2 Schedule 40 geometry",
+        "wall_thickness_m": 0.00391,
+        "youngs_modulus_pa": 200000000000.0
+      },
+      "water": {
+        "density_kg_m3": 998.2,
+        "kinematic_viscosity_m2_s": 1.003e-06,
+        "label": "fresh water",
+        "pressure_pa": 101325.0,
+        "source": "IAPWS 20 C reference state",
+        "temperature_c": 20.0
+      }
+    },
+    {
+      "base_seeds": [
+        2026
+      ],
+      "flow_rates_lph": [
+        5000.0,
+        10000.0,
+        15000.0,
+        20000.0
+      ],
+      "mechanics": {
+        "damping_ratio": 0.015,
+        "sensor_fraction_of_length": 0.5,
+        "sensor_x_m": null,
+        "support": "clamped-clamped"
+      },
+      "name": "L1_large_cs_water_transfer_spool",
+      "numerics": {
+        "axial_points_per_shortest_convective_wavelength": 12,
+        "duration_s": 600.0,
+        "integration_dt_s": 0.002,
+        "max_modal_frequency_hz": 160.0,
+        "n_beam_elements": 28,
+        "output_sample_rate_hz": 100,
+        "seed": 2026,
+        "settling_s": 10.0
+      },
+      "pipe": {
+        "inner_diameter_m": 0.10226,
+        "length_m": 6.0,
+        "material_density_kg_m3": 7850.0,
+        "material_label": "Representative carbon steel; NPS 4 Schedule 40 geometry",
+        "wall_thickness_m": 0.00602,
+        "youngs_modulus_pa": 200000000000.0
+      },
+      "water": {
+        "density_kg_m3": 998.2,
+        "kinematic_viscosity_m2_s": 1.003e-06,
+        "label": "fresh water",
+        "pressure_pa": 101325.0,
+        "source": "IAPWS 20 C reference state",
+        "temperature_c": 20.0
+      }
+    },
+    {
+      "base_seeds": [
+        2026
+      ],
+      "flow_rates_lph": [
+        1000.0,
+        2000.0,
+        3000.0,
+        5000.0
+      ],
+      "mechanics": {
+        "damping_ratio": 0.015,
+        "sensor_fraction_of_length": 0.5,
+        "sensor_x_m": null,
+        "support": "pinned-pinned"
+      },
+      "name": "C1_copper_type_l_1in_branch_span",
+      "numerics": {
+        "axial_points_per_shortest_convective_wavelength": 12,
+        "duration_s": 600.0,
+        "integration_dt_s": 0.002,
+        "max_modal_frequency_hz": 160.0,
+        "n_beam_elements": 28,
+        "output_sample_rate_hz": 100,
+        "seed": 2026,
+        "settling_s": 10.0
+      },
+      "pipe": {
+        "inner_diameter_m": 0.026035,
+        "length_m": 1.83,
+        "material_density_kg_m3": 8900.0,
+        "material_label": "Cu-DHP (C12200) Type L copper tube; ASTM B88 geometry",
+        "wall_thickness_m": 0.00127,
+        "youngs_modulus_pa": 117000000000.0
+      },
+      "water": {
+        "density_kg_m3": 998.2,
+        "kinematic_viscosity_m2_s": 1.003e-06,
+        "label": "fresh water",
+        "pressure_pa": 101325.0,
+        "source": "IAPWS 20 C reference state",
+        "temperature_c": 20.0
+      }
+    },
+    {
+      "base_seeds": [
+        2026
+      ],
+      "flow_rates_lph": [
+        1500.0,
+        3000.0,
+        5000.0,
+        7000.0
+      ],
+      "mechanics": {
+        "damping_ratio": 0.015,
+        "sensor_fraction_of_length": 0.5,
+        "sensor_x_m": null,
+        "support": "pinned-pinned"
+      },
+      "name": "H1_ss316l_a270_1p5in_sanitary_span",
+      "numerics": {
+        "axial_points_per_shortest_convective_wavelength": 12,
+        "duration_s": 600.0,
+        "integration_dt_s": 0.002,
+        "max_modal_frequency_hz": 160.0,
+        "n_beam_elements": 28,
+        "output_sample_rate_hz": 100,
+        "seed": 2026,
+        "settling_s": 10.0
+      },
+      "pipe": {
+        "inner_diameter_m": 0.0348,
+        "length_m": 2.44,
+        "material_density_kg_m3": 8000.0,
+        "material_label": "Representative 316L sanitary tube; ASTM A270 1.5 in OD x 16 gauge",
+        "wall_thickness_m": 0.00165,
+        "youngs_modulus_pa": 193000000000.0
+      },
+      "water": {
+        "density_kg_m3": 998.2,
+        "kinematic_viscosity_m2_s": 1.003e-06,
+        "label": "fresh water",
+        "pressure_pa": 101325.0,
+        "source": "IAPWS 20 C reference state",
+        "temperature_c": 20.0
+      }
+    },
+    {
+      "base_seeds": [
+        2026
+      ],
+      "flow_rates_lph": [
+        3000.0,
+        6000.0,
+        10000.0,
+        14000.0
+      ],
+      "mechanics": {
+        "damping_ratio": 0.015,
+        "sensor_fraction_of_length": 0.5,
+        "sensor_x_m": null,
+        "support": "clamped-clamped"
+      },
+      "name": "SS2_ss316l_nps2_sch10s_process_spool",
+      "numerics": {
+        "axial_points_per_shortest_convective_wavelength": 12,
+        "duration_s": 600.0,
+        "integration_dt_s": 0.002,
+        "max_modal_frequency_hz": 160.0,
+        "n_beam_elements": 28,
+        "output_sample_rate_hz": 100,
+        "seed": 2026,
+        "settling_s": 10.0
+      },
+      "pipe": {
+        "inner_diameter_m": 0.05479,
+        "length_m": 4.0,
+        "material_density_kg_m3": 8000.0,
+        "material_label": "Representative 316L stainless steel; ASME B36.19M NPS 2 Schedule 10S",
+        "wall_thickness_m": 0.00277,
+        "youngs_modulus_pa": 193000000000.0
+      },
+      "water": {
+        "density_kg_m3": 998.2,
+        "kinematic_viscosity_m2_s": 1.003e-06,
+        "label": "fresh water",
+        "pressure_pa": 101325.0,
+        "source": "IAPWS 20 C reference state",
+        "temperature_c": 20.0
+      }
+    },
+    {
+      "base_seeds": [
+        2026
+      ],
+      "flow_rates_lph": [
+        5000.0,
+        10000.0,
+        15000.0,
+        20000.0
+      ],
+      "mechanics": {
+        "damping_ratio": 0.015,
+        "sensor_fraction_of_length": 0.5,
+        "sensor_x_m": null,
+        "support": "pinned-pinned"
+      },
+      "name": "P1_cs_nps3_sch40_process_span",
+      "numerics": {
+        "axial_points_per_shortest_convective_wavelength": 12,
+        "duration_s": 600.0,
+        "integration_dt_s": 0.002,
+        "max_modal_frequency_hz": 160.0,
+        "n_beam_elements": 28,
+        "output_sample_rate_hz": 100,
+        "seed": 2026,
+        "settling_s": 10.0
+      },
+      "pipe": {
+        "inner_diameter_m": 0.07792,
+        "length_m": 3.7,
+        "material_density_kg_m3": 7850.0,
+        "material_label": "Representative carbon steel; ASME B36.10M NPS 3 Schedule 40",
+        "wall_thickness_m": 0.00549,
+        "youngs_modulus_pa": 200000000000.0
+      },
+      "water": {
+        "density_kg_m3": 998.2,
+        "kinematic_viscosity_m2_s": 1.003e-06,
+        "label": "fresh water",
+        "pressure_pa": 101325.0,
+        "source": "IAPWS 20 C reference state",
+        "temperature_c": 20.0
+      }
+    },
+    {
+      "base_seeds": [
+        2026
+      ],
+      "flow_rates_lph": [
+        15000.0,
+        30000.0,
+        45000.0,
+        60000.0
+      ],
+      "mechanics": {
+        "damping_ratio": 0.015,
+        "sensor_fraction_of_length": 0.5,
+        "sensor_x_m": null,
+        "support": "pinned-pinned"
+      },
+      "name": "W1_cs_nps6_sch40_transfer_span",
+      "numerics": {
+        "axial_points_per_shortest_convective_wavelength": 12,
+        "duration_s": 600.0,
+        "integration_dt_s": 0.002,
+        "max_modal_frequency_hz": 160.0,
+        "n_beam_elements": 28,
+        "output_sample_rate_hz": 100,
+        "seed": 2026,
+        "settling_s": 10.0
+      },
+      "pipe": {
+        "inner_diameter_m": 0.15406,
+        "length_m": 5.2,
+        "material_density_kg_m3": 7850.0,
+        "material_label": "Representative carbon steel; ASME B36.10M NPS 6 Schedule 40",
+        "wall_thickness_m": 0.00711,
+        "youngs_modulus_pa": 200000000000.0
+      },
+      "water": {
+        "density_kg_m3": 998.2,
+        "kinematic_viscosity_m2_s": 1.003e-06,
+        "label": "fresh water",
+        "pressure_pa": 101325.0,
+        "source": "IAPWS 20 C reference state",
+        "temperature_c": 20.0
+      }
+    },
+    {
+      "base_seeds": [
+        2026
+      ],
+      "flow_rates_lph": [
+        30000.0,
+        60000.0,
+        90000.0,
+        120000.0
+      ],
+      "mechanics": {
+        "damping_ratio": 0.015,
+        "sensor_fraction_of_length": 0.5,
+        "sensor_x_m": null,
+        "support": "pinned-pinned"
+      },
+      "name": "W2_cs_nps8_sch40_transfer_span",
+      "numerics": {
+        "axial_points_per_shortest_convective_wavelength": 12,
+        "duration_s": 600.0,
+        "integration_dt_s": 0.002,
+        "max_modal_frequency_hz": 160.0,
+        "n_beam_elements": 28,
+        "output_sample_rate_hz": 100,
+        "seed": 2026,
+        "settling_s": 10.0
+      },
+      "pipe": {
+        "inner_diameter_m": 0.20272,
+        "length_m": 5.8,
+        "material_density_kg_m3": 7850.0,
+        "material_label": "Representative carbon steel; ASME B36.10M NPS 8 Schedule 40",
+        "wall_thickness_m": 0.00818,
+        "youngs_modulus_pa": 200000000000.0
+      },
+      "water": {
+        "density_kg_m3": 998.2,
+        "kinematic_viscosity_m2_s": 1.003e-06,
+        "label": "fresh water",
+        "pressure_pa": 101325.0,
+        "source": "IAPWS 20 C reference state",
+        "temperature_c": 20.0
+      }
+    }
+  ],
+  "scientific_status": "Conditional, physics-informed synthetic data; not a measurement, CFD result, or validated design/safety prediction."
+}

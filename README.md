@@ -78,6 +78,16 @@ Holding these assumptions fixed makes it easier to compare pipe geometries.
 
 ### Expanded representative straight-pipe library
 
+Ten-minute records for all nine configurations and 36 flow conditions are in
+[`outputs/expanded_representative_water_pipes_2d_10min`](outputs/expanded_representative_water_pipes_2d_10min).
+Each CSV in `signals/` contains 60,000 samples at 100 Hz, with the columns
+`time_s`, `ay_ms2`, and `az_ms2`. The first 10 seconds of settling are discarded
+before the recorded interval begins. Flow rate, seed, and pipe properties are
+stored in the accompanying metadata and manifest. The resolved plan is
+[`examples/expanded_representative_water_pipes_10min.yaml`](examples/expanded_representative_water_pipes_10min.yaml).
+The uploaded CSVs were compacted after generation to remove repeated case
+columns; the timestamps and acceleration values are unchanged.
+
 `examples/expanded_representative_water_pipes.yaml` broadens the controlled
 library to **nine** straight, exposed, water-filled pipe spans and **36**
 flow conditions. Generate its independent, two-axis traces with:

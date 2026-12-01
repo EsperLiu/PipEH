@@ -1,0 +1,115 @@
+{
+  "case": {
+    "flow_rate_lph": 8000.0,
+    "mechanics": {
+      "damping_ratio": 0.015,
+      "sensor_fraction_of_length": 0.5,
+      "sensor_x_m": null,
+      "support": "clamped-clamped"
+    },
+    "name": "M1_medium_cs_pump_discharge_spool__flow_8000_Lph__base_seed_2026__seed_4017426428",
+    "numerics": {
+      "axial_points_per_shortest_convective_wavelength": 12,
+      "duration_s": 600.0,
+      "integration_dt_s": 0.002,
+      "max_modal_frequency_hz": 160.0,
+      "n_beam_elements": 28,
+      "output_sample_rate_hz": 100,
+      "seed": 4017426428,
+      "settling_s": 10.0
+    },
+    "pipe": {
+      "inner_diameter_m": 0.05248,
+      "length_m": 4.0,
+      "material_density_kg_m3": 7850.0,
+      "material_label": "Representative carbon steel; NPS 2 Schedule 40 geometry",
+      "wall_thickness_m": 0.00391,
+      "youngs_modulus_pa": 200000000000.0
+    },
+    "water": {
+      "density_kg_m3": 998.2,
+      "kinematic_viscosity_m2_s": 1.003e-06,
+      "label": "fresh water",
+      "pressure_pa": 101325.0,
+      "source": "IAPWS 20 C reference state",
+      "temperature_c": 20.0
+    }
+  },
+  "expected_transverse_rms_output_band_ms2": 0.008323692818737074,
+  "flow_state": {
+    "applicability_message": "Applicable to the idealised, fully developed turbulent-pipe scope.",
+    "applicable": true,
+    "darcy_friction_factor": 0.020561445106863804,
+    "flow_rate_lph": 8000.0,
+    "friction_reynolds_number": 2725.1139649253764,
+    "friction_velocity_m_s": 0.05208249441349376,
+    "mean_velocity_m_s": 1.0273299564622846,
+    "reynolds_number": 53753.01706394886
+  },
+  "forcing_model": {
+    "identifier": "Lysak2006_point_PSD + Corcos_convective_CSD",
+    "numerical_quadrature": {
+      "profile_grid_points": 1025,
+      "spectral_quadrature_points": 96,
+      "wall_normal_quadrature_points": 64
+    },
+    "point_pressure_psd": {
+      "equations": "Lysak (2006), Eqs. 33 and 37-58",
+      "published_constants": {
+        "C_mu": 0.09,
+        "core_mixing_kappa_0": 0.14,
+        "energy_wavenumber_factor": 1.9,
+        "van_driest_damping_kappa_w": 25.0,
+        "von_karman_kappa": 0.4
+      },
+      "reference": "P. D. Lysak (2006), Modeling the Wall Pressure Spectrum in Turbulent Pipe Flows, Journal of Fluids Engineering 128(2), 216-222, doi:10.1115/1.2170125"
+    },
+    "spatial_coherence": {
+      "alpha_circumferential": 0.77,
+      "alpha_streamwise": 0.1,
+      "convection_velocity": "bulk velocity U (stated pipe-flow approximation)",
+      "reference": "G. M. Corcos (1964), The Structure of the Turbulent Pressure Field in Boundary-Layer Flows, Journal of Fluid Mechanics 18, 353-378; standard alpha_x=0.10, alpha_s=0.77 form also documented by Grasso, Roger & Moreau (2021), doi:10.1016/j.jsv.2020.115838"
+    }
+  },
+  "method": "lysak2006_corcos_direct_modal_forces",
+  "modal_force_spatial_points_per_convective_wavelength": 12,
+  "modal_force_spatial_quadrature_points": 2337,
+  "output": {
+    "combined_transverse_realised_rms_ms2": 0.008254541891852266,
+    "coordinate_system": {
+      "pipe_centreline_axis": "x (not modelled or written)",
+      "transverse_axes": {
+        "y": "first transverse bending direction",
+        "z": "second, orthogonal transverse bending direction"
+      }
+    },
+    "output_sample_rate_hz": 100,
+    "recorded_duration_s": 600.0,
+    "simulated_components": [
+      "ay_ms2",
+      "az_ms2"
+    ],
+    "trace_dimension": 2,
+    "trace_type": "two_axis_transverse_acceleration"
+  },
+  "pressure_projection": "Direct modal CSD projection; no sampled CFD pressure field or coarse axial/azimuthal pressure grid.",
+  "pressure_rms_output_band_from_psd_pa": 6.573281298613165,
+  "random_realisation": {
+    "base_seed": 2026,
+    "derivation": "blake2b resolved-case identity, scheme waterpipe_vibration_case_seed_v1",
+    "realisation_seed": 4017426428,
+    "seed_strategy": "independent_case"
+  },
+  "scientific_status": "Conditional, physics-informed synthetic data; not a measurement, a CFD solution, or a validated design/safety prediction.",
+  "structural_model": {
+    "discretisation": "Euler-Bernoulli finite elements; average-acceleration Newmark time integration",
+    "equation": "M q_ddot + (C_s + U G) q_dot + (K_b - U^2 K_c) q = F(t)",
+    "mass_per_length_kg_m": 7.5966999527114805,
+    "reference": "Pa\u00efdoussis, Fluid-Structure Interactions: Slender Structures and Axial Flow, Vol. 1, 2nd ed. (2014); Moulton et al. (2022), doi:10.1016/j.jfluidstructs.2022.103664",
+    "retained_mode_frequencies_hz": [
+      18.993090536781057,
+      52.35538045149995,
+      102.63872782548499
+    ]
+  }
+}

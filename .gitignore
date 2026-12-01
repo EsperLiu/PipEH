@@ -22,10 +22,11 @@ Thumbs.db
 .vscode/
 .idea/
 
-# New simulation runs stay local. The two bundled example runs are retained
-# so that the supplied notebook can use its declared input/output paths.
+# New simulation runs stay local. Keep the bundled notebook examples and
+# the extended ten-minute acceleration dataset.
 /datasets/
 /generated_plans/
 /outputs/*
 !/outputs/expanded_representative_water_pipes_2d/
 !/outputs/energy_harvesting_expanded_selection/
+!/outputs/expanded_representative_water_pipes_2d_10min/
